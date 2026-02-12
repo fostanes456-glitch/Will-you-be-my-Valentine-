@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby Chimyah 🤍</title>
+
+<!-- Elegant Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(160deg, #fbc2eb, #a6c1ee);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #333;
+}
+
+/* Glass card */
+.container {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 30px 20px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    position: relative;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 10px 0 20px 0;
+}
+
+img {
+    width: 100%;
+    max-width: 220px;
+    border-radius: 20px;
+    margin: 15px auto;
+    display: block;
+}
+
+button {
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: none;
+    margin: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.primary {
+    background: #ff6b9a;
+    color: white;
+}
+
+.primary:hover {
+    transform: scale(1.05);
+}
+
+.secondary {
+    background: #eee;
+    color: #444;
+    position: absolute;
+}
+
+.modeBtn {
+    background: #ff6b9a;
+    color: white;
+    width: 100%;
+}
+
+#afterYes {
+    display: none;
+}
+
+#resultText {
+    margin-top: 15px;
+    font-size: 1rem;
+}
+
+#secretMessage {
+    display: none;
+    margin-top: 15px;
+    font-weight: 400;
+}
+
+.musicBtn {
+    background: #333;
+    color: white;
+    width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>For My Baby Chimyah 🤍</h1>
+
+<p id="mainText">
+Will you continue being my favorite person, my peace, and my forever Valentine?
+</p>
+
+<img id="catImage" src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131">
+
+<button class="primary" id="yesBtn" onclick="sayYes()">Yes 🤍</button>
+<button class="secondary" id="noBtn" onclick="moveNo()">No</button>
+
+<div id="afterYes">
+
+    <button class="musicBtn" onclick="playMusic()">Play “Palagi” 🎵</button>
+
+    <h3>Choose Your Love Mode</h3>
+
+    <button class="modeBtn" onclick="showResult(1)">Romantic</button>
+    <button class="modeBtn" onclick="showResult(2)">Chaotic</button>
+    <button class="modeBtn" onclick="showResult(3)">Witty</button>
+
+    <div id="resultText"></div>
+
+    <button class="modeBtn" onclick="showSecret()">Open Secret Message</button>
+    <div id="secretMessage"></div>
+
+</div>
+
+</div>
+
+<!-- Hidden YouTube Music -->
+<iframe id="musicFrame" width="0" height="0"
+src=""
+frameborder="0"
+allow="autoplay">
+</iframe>
+
+<script>
+
+let noCount = 0;
+
+const messages = [
+"Are you sure?",
+"That feels illegal.",
+"Try again.",
+"You don’t mean that.",
+"Suspicious choice.",
+"Unavailable option.",
+"Think carefully.",
+"Really?",
+"Last warning."
+];
+
+function moveNo() {
+    if (noCount < 9) {
+        const noBtn = document.getElementById("noBtn");
+        noBtn.style.top = Math.random() * 200 + "px";
+        noBtn.style.left = Math.random() * 200 + "px";
+        document.getElementById("mainText").innerText = messages[noCount];
+        noCount++;
+    } else {
+        document.getElementById("noBtn").style.display = "none";
+        document.getElementById("mainText").innerText =
+        "That option has been permanently removed.";
+    }
+}
+
+function sayYes() {
+    document.getElementById("yesBtn").style.display = "none";
+    document.getElementById("noBtn").style.display = "none";
+    document.getElementById("mainText").innerText =
+    "You chose correctly, My Baby Chimyah.";
+    document.getElementById("afterYes").style.display = "block";
+}
+
+function showResult(type) {
+
+    const result = document.getElementById("resultText");
+
+    if (type === 1) {
+        result.innerHTML =
+        "I will choose you every day. Protect your heart. Support your dreams. Love you gently and loudly.";
+    }
+
+    if (type === 2) {
+        result.innerHTML =
+        "You are now required to accept random hugs, dramatic kisses, and chaotic love attacks.";
+    }
+
+    if (type === 3) {
+        result.innerHTML =
+        "Elite chemistry. Dangerous connection. 100% probability of forever. Conclusion: Legendary.";
+    }
+}
+
+function showSecret() {
+    document.getElementById("secretMessage").style.display = "block";
+    document.getElementById("secretMessage").innerHTML =
+    "My Baby Chimyah, behind the jokes and chaos, I truly love you. Palagi, ikaw. 🤍";
+}
+
+function playMusic() {
+    document.getElementById("musicFrame").src =
+    "https://www.youtube.com/embed/9q9JXv2Z0gk?autoplay=1&loop=1&playlist=9q9JXv2Z0gk";
+}
+
+</script>
+
+</body>
+</html>
